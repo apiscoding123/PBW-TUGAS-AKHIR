@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameSpot ID </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>GameSpot<span>ID</span></h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#konsol">Konsol</a></li>
+                        <li><a href="#game">Pilihan Game</a></li>
+                        <li><a href="#menu">Makanan & Minuman</a></li>
+                        <li><a href="#ketersediaan">Ketersediaan</a></li>
+                    </ul>
+                </nav>
+                <a href="#kontak" class="cta-button">Hubungi Kami</a>
+            </div>
+        </div>
+    </header>
+
+   
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Rental PlayStation & Nintendo Switch Terbaik</h2>
+                <p>Main. Santai. Ngemil. Repeat.</p>
+                <a href="#konsol" class="cta-button">Lihat Konsol Tersedia</a>
+            </div>
+        </div>
+    </section>
+   
+    <section class="konsol" id="konsol">
+        <div class="container">
+            <div class="section-title">
+                <h2>Konsol Tersedia</h2>
+            </div>
+            <div class="konsol-grid">
+                <div class="konsol-card">
+                    <div class="konsol-img">PS4</div>
+                    <div class="konsol-info">
+                        <h3>PlayStation 4</h3>
+                        <p><p>PS4 dengan fasilitas lengkap: TV Full HD 43 inch, DualShock 4 nyaman dipakai, HDMI jernih, dan setup rapi untuk pengalaman bermain yang seru.</p>
+                        <div class="konsol-price">Rp 10.000/Jam</div>
+                        <a href="#" class="cta-button" onclick="openModal('PS4')">Sewa Sekarang</a>
+                    </div>
+                </div>
+
+            <div class="konsol-card">
+                <div class="konsol-img">PS5</div>
+                <div class="konsol-info">
+                    <h3>PlayStation 5</h3>
+                    <p>Main PS5 makin nyaman dengan fasilitas lengkap: TV 55 inch 4K, DualSense responsif, HDMI 2.1, dan setup rapi yang siap dipakai.</p>
+                    <div class="konsol-price">Rp 20.000/jam</div>
+                    <a href="#" class="cta-button" onclick="openModal('PS5')">Sewa Sekarang</a>
+                </div>
+            </div>
+
+                <div class="konsol-card">
+                    <div class="konsol-img">NS</div>
+                    <div class="konsol-info">
+                        <h3>Nintendo Switch</h3>
+                        <p>Nintendo Switch lengkap dengan Joy-Con, docking, charger Type-C, dan area bermain nyaman. Asik dipakai solo maupun bareng teman.</p>
+                        <div class="konsol-price">Rp 35.000/Jam</div>
+                        <a href="#" class="cta-button" onclick="openModal('Nintendo Switch')">Sewa Sekarang</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="bookingModal" class="modal">
+        <div class="modal-content">
+        <span class="close-button" onclick="closeModal()">&times;</span>
+        <h2>Form Pemesanan <span id="modalKonsolName"></span></h2>
+        <form id="bookingForm">
+            <input type="hidden" id="konsolPilihan" name="konsolPilihan">
+            
+            <label for="nama">Nama Lengkap:</label>
+            <input type="text" id="nama" name="nama" required>
+
+            <label for="whatsapp">Nomor WhatsApp:</label>
+            <input type="tel" id="whatsapp" name="whatsapp" required>
+            
+            <label for="tanggal">Tanggal Booking:</label>
+            <input type="date" id="tanggal" name="tanggal" required>
+            
+            <label for="jam">Jam Mulai:</label>
+            <input type="time" id="jam" name="jam" required>
+            
+            <label for="durasi">Durasi (Jam):</label>
+            <input type="number" id="durasi" name="durasi" min="1" max="10" value="2" required>
+            
+            <div class="total-cost-display" style="margin-bottom: 20px;">
+            <label>Total Biaya:</label>
+            <span id="totalCostDisplay" style="font-weight: bold; color: var(--accent); font-size: 1.2rem;">Rp 0</span>
+            </div>
+            
+            <button type="submit" class="cta-button">Pesan Sekarang</button>
+        </form>
+    </div>
+</div>
+        
+    </section>
+    
+    
+        <!-- FILTER BUTTONS -->
+        <section class="game" id="game">
+        <div class="container">
+        <div class="section-title">
+            <h2>Pilihan Game</h2>
+        </div>
+         <div class="game-filter">
+            <button class="game-btn active" data-game="all">Semua</button>
+            <button class="game-btn" data-game="ps4">PS4</button>
+            <button class="game-btn" data-game="ps5">PS5</button>
+            <button class="game-btn" data-game="ns">Nintendo Switch</button>
+        </div>
+
+        <!-- GAME GRID -->
+        <div class="game-grid">
+            <div class="game-card" data-game="ps5">
+                <div class="game-img">GOW</div>
+                <div class="game-info">
+                    <h3>God of War Ragnarok</h3>
+                    <p>Action, Adventure</p>
+                </div>
+            </div>
+
+            <div class="game-card" data-game="ps5">
+                <div class="game-img">SPM</div>
+                <div class="game-info">
+                    <h3>Spider-Man: Miles Morales</h3>
+                    <p>Action, Adventure</p>
+                </div>
+            </div>
+
+            <div class="game-card" data-game="ps4">
+                <div class="game-img">FIFA</div>
+                <div class="game-info">
+                    <h3>FIFA 23</h3>
+                    <p>Sports</p>
+                </div>
+            </div>
+
+            <div class="game-card" data-game="ps5">
+                <div class="game-img">GT7</div>
+                <div class="game-info">
+                    <h3>Gran Turismo 7</h3>
+                    <p>Racing</p>
+                </div>
+            </div>
+
+            <div class="game-card" data-game="ps4">
+                <div class="game-img">HZD</div>
+                <div class="game-info">
+                    <h3>Horizon Forbidden West</h3>
+                    <p>RPG, Adventure</p>
+                </div>
+            </div>
+
+            <div class="game-card" data-game="ns">
+                <div class="game-img">TLOU</div>
+                <div class="game-info">
+                    <h3>The Legend of Zelda</h3>
+                    <p>Adventure</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <section class="menu" id="menu">
+    <div class="container">
+        <div class="section-title">
+            <h2>Pilihan Makanan & Minuman</h2>
+        </div>
+         <div class="menu-filter">
+            <button class="menu-btn active" data-type="all">Semua</button>
+            <button class="menu-btn" data-type="food">Makanan</button>
+            <button class="menu-btn" data-type="drink">Minuman</button>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-card" data-type="food">
+                <div class="menu-img">🍕</div>
+                <div class="menu-info">
+                    <h3>Pizza Mini</h3>
+                    <p>Makanan</p>
+                    <span>Rp 15.000</span>
+                </div>
+            </div>
+
+            <div class="menu-card" data-type="food">
+                <div class="menu-img">🍟</div>
+                <div class="menu-info">
+                    <h3>Kentang Goreng</h3>
+                    <p>Makanan</p>
+                    <span>Rp 10.000</span>
+                </div>
+            </div>
+
+            <div class="menu-card" data-type="food">
+                <div class="menu-img">🍔</div>
+                <div class="menu-info">
+                    <h3>Burger Mini</h3>
+                    <p>Makanan</p>
+                    <span>Rp 12.000</span>
+                </div>
+            </div>
+
+            <div class="menu-card" data-type="drink">
+                <div class="menu-img">🥤</div>
+                <div class="menu-info">
+                    <h3>Minuman Dingin</h3>
+                    <p>Minuman</p>
+                    <span>Rp 8.000</span>
+                </div>
+            </div>
+
+            <div class="menu-card" data-type="drink">
+                <div class="menu-img">🧋</div>
+                <div class="menu-info">
+                    <h3>Boba Drink</h3>
+                    <p>Minuman</p>
+                    <span>Rp 15.000</span>
+                </div>
+            </div>
+
+            <div class="menu-card" data-type="drink">
+                <div class="menu-img">☕</div>
+                <div class="menu-info">
+                    <h3>Kopi Panas</h3>
+                    <p>Minuman</p>
+                    <span>Rp 8.000</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="ketersediaan" class="booking-section">
+    <div class="container">
+        <h2 class="section-title">Daftar Bokking Pelanggan</h2>
+
+        <div class="menu-filter" id="booking-filters" style="margin-bottom: 20px;">
+            <button class="menu-btn filter-booking" data-date="all">Semua Data</button>
+            <button class="menu-btn filter-booking" data-date="today">Hari Ini</button>
+            <button class="menu-btn filter=booking" data-date="tomorrow">Besok</button>
+        </div>
+
+        <table class="booking-table">
+            <thead>
+                <tr>
+                    <th>Nama</th>
+                    <th>Tanggal</th> <th>Jam Pemesanan</th>
+                    <th>Tipe Konsol</th>
+                    <th>Status Pembayaran</th>
+                </tr>
+            </thead>
+
+            <tbody id="booking-table-body">
+            </tbody>
+        </table>
+    </div>
+</section>
+
+    <section class="cta-section" id="kontak">
+    <div class="container">
+        <div class="cta-content"> 
+            <h2>Siap Bermain Hari Ini?</h2>
+            <p>Hubungi kami sekarang untuk informasi lebih lanjut atau untuk melakukan pemesanan.</p>
+            <a href="https://wa.me/62895366868460" class="cta-button">Hubungi via WhatsApp</a>
+        </div>
+    </div>
+</section>
+   
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>GameSpotID</h3>
+                    <p>Rental PlayStation & Nintendo Switch terpercaya dengan layanan terbaik dan harga terjangkau.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Menu</h3>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#konsol">Konsol</a></li>
+                        <li><a href="#game">Game</a></li>
+                        <li><a href="#layanan">Layanan</a></li>
+                        <li><a href="#ketersediaan">Ketersediaan</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Kontak</h3>
+                    <ul>
+                        <li>Jl. Depok No. 23, Jakarta</li>
+                        <li>0812-3456-7890</li>
+                        <li>info@GameSpotID.com</li>
+                    </ul>￼Minuman
+                </div>
+                <div class="footer-column">
+                    <h3>Jam Operasional</h3>
+                    <ul>
+                        <li>Senin - Jumat: 09.00 - 21.00</li>
+                        <li>Sabtu - Minggu: 08.00 - 22.00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 GameSpotID - Rental PlayStation & Nintendo Switch. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

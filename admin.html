@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - GameSpotID</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginWrapper" class="login-wrap">
+    <div class="card">
+        <h2>Login Admin</h2>
+        <p class="small">Masukkan password admin untuk melanjutkan</p>
+        <input type="password" id="loginPassword" placeholder="Password admin">
+        <button class="btn" onclick="performLogin()">Masuk</button>
+    </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="container hidden" id="root">
+
+    <header>
+        <h1>Admin Panel — GameSpotID</h1>
+        <div class="top-actions">
+            <div class="small">Masuk sebagai <b id="adminName">admin</b></div>
+            <button class="btn" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <nav id="mainNav">
+        <span class="nav-item active" data-view="dashboard" onclick="switchView('dashboard', this)">Dashboard</span>
+        <span class="nav-item" data-view="stok" onclick="switchView('stok', this)">Stok Konsol</span>
+        <span class="nav-item" data-view="menu" onclick="switchView('menu', this)">Stok Menu</span>
+        <span class="nav-item" data-view="booking" onclick="switchView('booking', this)">Booking</span>
+        <span class="nav-item" data-view="settings" onclick="switchView('settings', this)">Pengaturan</span>
+    </nav>
+
+    <div class="grid">
+
+        <div>
+            <!-- Dashboard -->
+            <div class="card" id="view-dashboard">
+                <h2>Dashboard</h2>
+                <div class="dash-stats">
+                    <div class="stat-box">
+                        <div class="muted">Total Booking</div>
+                        <div id="statTotal" class="stat-value">0</div>
+                    </div>
+
+                    <div class="stat-box red">
+                        <div class="muted">Menu Habis</div>
+                        <div id="statMenuHabis" class="stat-value">0</div>
+                    </div>
+
+                    <div class="stat-box green">
+                        <div class="muted">Konsol Habis</div>
+                        <div id="statKonsolHabis" class="stat-value">0</div>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="openAddBookingModal()">Tambah Booking</button>
+                <button class="btn ghost" onclick="exportData()">Export JSON</button>
+                <button class="btn ghost" onclick="importDataPrompt()">Import JSON</button>
+            </div>
+
+            <!-- Stok Konsol -->
+            <div class="card hidden" id="view-stok">
+                <h2>Stok Konsol</h2>
+                <label><input type="checkbox" id="stok_ps4"> PlayStation 4</label>
+                <label><input type="checkbox" id="stok_ps5"> PlayStation 5</label>
+                <label><input type="checkbox" id="stok_ns"> Nintendo Switch</label>
+                <button class="btn" onclick="saveStokKonsol()">Simpan</button>
+            </div>
+
+            <!-- Stok Menu -->
+            <div class="card hidden" id="view-menu">
+                <h2>Stok Makanan & Minuman</h2>
+                <label><input type="checkbox" id="stok_pizza"> Pizza Mini</label>
+                <label><input type="checkbox" id="stok_boba"> Boba Drink</label>
+                <label><input type="checkbox" id="stok_kentang"> Kentang Goreng</label>
+                <button class="btn" onclick="saveStokMenu()">Simpan</button>
+            </div>
+
+            <!-- Booking -->
+            <div class="card hidden" id="view-booking">
+                <h2>Daftar Booking</h2>
+                <div class="list" id="bookingListContainer"></div>
+            </div>
+
+            <!-- Settings -->
+            <div class="card hidden" id="view-settings">
+                <h2>Pengaturan</h2>
+                <label>Ubah Password Admin</label>
+                <input type="password" id="newPass" placeholder="Password baru">
+                <button class="btn" onclick="changePassword()">Simpan Password</button>
+            </div>
+        </div>
+
+        <aside>
+            <div class="card">
+                <h3>Status Konsol</h3>
+                <div id="statusKonsolArea"></div>
+
+                <h3 style="margin-top:20px">Status Menu</h3>
+                <div id="statusMenuArea"></div>
+            </div>
+
+            <div class="card">
+                <h3>Backup Data</h3>
+                <button class="btn" onclick="exportData()">Export</button>
+                <button class="btn ghost" onclick="importDataPrompt()">Import</button>
+            </div>
+        </aside>
+
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal">
+        <h3 id="modalTitle">Tambah Booking</h3>
+
+        <label>Nama</label>
+        <input type="text" id="m_nama">
+
+        <label>Tanggal</label>
+        <input type="date" id="m_tanggal">
+
+        <label>Jam Mulai</label>
+        <input type="time" id="m_jam">
+
+        <label>Durasi (Jam)</label>
+        <input type="number" id="m_durasi" min="1" value="2">
+
+        <label>Konsol</label>
+        <select id="m_konsol">
+            <option>PlayStation 4</option>
+            <option>PlayStation 5</option>
+            <option>Nintendo Switch</option>
+        </select>
+
+        <label>Status Pembayaran</label>
+        <select id="m_status">
+            <option>Lunas</option>
+            <option>DP</option>
+            <option>Belum Bayar</option>
+        </select>
+
+        <div class="modal-buttons">
+            <button class="btn ghost" onclick="closeModal()">Batal</button>
+            <button class="btn" onclick="saveModalBooking()">Simpan</button>
+        </div>
+    </div>
+</div>
+
+<script src="admin.js"></script>
+
+</body>
+</html>

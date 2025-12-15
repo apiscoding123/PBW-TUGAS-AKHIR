@@ -1,0 +1,203 @@
+:root {
+    --primary: #2b79ff;
+    --bg: #eef1f5;
+    --card: #ffffff;
+    --muted: #6b7280;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--bg);
+    margin: 0;
+    padding: 24px;
+}
+
+/* Hidden Utility */
+.hidden {
+    display: none !important;
+}
+
+/* Login */
+.login-wrap {
+    max-width: 420px;
+    margin: 80px auto;
+}
+.small {
+    font-size: 13px;
+    color: var(--muted);
+}
+.login-wrap .card {
+    text-align: center;
+}
+
+/* Main Container */
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.nav-item {
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #333;
+    font-weight: 500;
+}
+.nav-item.active {
+    background: rgba(43, 121, 255, 0.18);
+    color: var(--primary);
+}
+
+/* Buttons */
+.btn {
+    background: var(--primary);
+    color: #fff;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.btn.ghost {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid rgba(43, 121, 255, 0.45);
+}
+
+/* Card */
+.card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+/* Grid Layout */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 22px;
+}
+
+/* Inputs */
+input, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 12px;
+}
+
+/* Dashboard Stats */
+.dash-stats {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+.stat-box {
+    flex: 1;
+    background: #f7fbff;
+    padding: 12px;
+    border-radius: 10px;
+}
+.stat-box.red {
+    background: #fff5f4;
+}
+.stat-box.green {
+    background: #f3fff8;
+}
+.stat-value {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Booking List */
+.list {
+    max-height: 430px;
+    overflow-y: auto;
+}
+.booking-row {
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.booking-row .muted {
+    color: var(--muted);
+    font-size: 14px;
+}
+.booking-actions button {
+    margin-left: 6px;
+}
+
+/* Status Colors */
+.status-lunas {
+    color: #059669;
+    font-weight: bold;
+}
+.status-dp {
+    color: #b45309;
+    font-weight: bold;
+}
+.status-belum {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+/* Modal */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal {
+    background: #fff;
+    border-radius: 12px;
+    width: 360px;
+    padding: 18px;
+}
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Sidebar */
+aside .card {
+    position: sticky;
+    top: 20px;
+}
+
+/* Utility */
+.flex {
+    display: flex;
+    gap: 10px;
+}
